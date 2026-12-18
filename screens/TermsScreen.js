@@ -67,7 +67,7 @@ export default function TermsScreen({ navigation }) {
         </Section>
 
         <Section heading="10. Termination">
-          You may delete your account at any time by contacting knowbettersupport@gmail.com. Your data will be removed within 30 days as described in our Privacy Policy.{'\n\n'}We may suspend or terminate your account if you violate these Terms or for any other reason with reasonable notice. We may also discontinue the service entirely, in which case we will provide advance notice where possible.{'\n\n'}Sections 7, 8, and 9 of these Terms survive termination.
+          You may delete your account at any time in the app under Settings, then Delete account. You can also email us at knowbettersupport@gmail.com with the subject line "Delete my account." Your data will be removed within 30 days as described in our Privacy Policy.{'\n\n'}We may suspend or terminate your account if you violate these Terms or for any other reason with reasonable notice. We may also discontinue the service entirely, in which case we will provide advance notice where possible.{'\n\n'}Sections 7, 8, and 9 of these Terms survive termination.
         </Section>
 
         <Section heading="11. Changes to the Service">
