@@ -25,6 +25,10 @@ export default {
         : "com.sarikasonawane.KnowBetter",
       infoPlist: {
         ITSAppUsesNonExemptEncryption: false,
+        NSMicrophoneUsageDescription:
+          "Know Better uses the microphone when you tap Voice to record a short check-in about your dog. The recording is converted to text and saved to your dog's log.",
+        NSPhotoLibraryUsageDescription:
+          "Know Better uses your photos so you can choose a picture for your dog's profile. Only the photos you select are shared with the app.",
       },
     },
     android: {
