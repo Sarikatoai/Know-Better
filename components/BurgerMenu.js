@@ -138,6 +138,30 @@ export default function BurgerMenu({ isOpen, onClose, navigation, dogName: propD
     navigation.reset({ index: 0, routes: [{ name: 'Welcome' }] });
   };
 
+  const handleDeleteAccount = () => {
+    Alert.alert(
+      'Delete account',
+      'This will permanently delete your account and all data for all your dogs. This cannot be undone.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: async () => {
+            const { error } = await supabase.functions.invoke('super-api', {});
+            if (error) {
+              Alert.alert('Error', 'Failed to delete account. Please try again.');
+              return;
+            }
+            onClose();
+            await supabase.auth.signOut({ scope: 'local' });
+            navigation.reset({ index: 0, routes: [{ name: 'Welcome' }] });
+          },
+        },
+      ]
+    );
+  };
+
   const capitalize = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '');
 
   return (
@@ -304,6 +328,10 @@ export default function BurgerMenu({ isOpen, onClose, navigation, dogName: propD
                 <AccountLink label="Help"            onPress={() => { onClose(); navigation.navigate('Help'); }} />
                 <AccountLink label="Privacy policy"  onPress={() => { onClose(); navigation.navigate('Privacy'); }} />
                 <AccountLink label="Terms of service" onPress={() => { onClose(); navigation.navigate('Terms'); }} />
+                <TouchableOpacity style={styles.accountLink} activeOpacity={0.7} onPress={handleDeleteAccount}>
+                  <Text style={[styles.accountLinkText, { color: C.red }]}>Delete account</Text>
+                  <MaterialCommunityIcons name="chevron-right" size={18} color={C.gray300} />
+                </TouchableOpacity>
               </View>
             </View>
 
